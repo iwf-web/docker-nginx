@@ -1,5 +1,8 @@
 # Changelog
 
+`1.29-5` (2026-12-07)
+- new response header `X-Served-By` (`php` or `nginx`) shows whether PHP-FPM was called, e.g. for monitoring
+
 `1.29-4` (2026-06-29)
 - upgrade to openresty 1.29.2.5
 

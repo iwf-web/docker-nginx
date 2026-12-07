@@ -198,6 +198,16 @@ This endpoint returns `200` if everything's fine, `420` if the signatures are ou
 See the docs of `iwfwebsolutions/clamav-rest` for more details.
 
 
+## X-Served-By header
+
+Every response carries the header `X-Served-By` telling whether PHP was involved:
+
+| Value   | Meaning                                                                                              |
+|---------|------------------------------------------------------------------------------------------------------|
+| `php`   | PHP-FPM was called                                                                                   |
+| `nginx` | nginx alone: static file, page cache file (e.g. Blitz), fastcgi cache `HIT` (see `X-Cache`), redirect, error (403/404/405), ... |
+
+
 ## SSL support
 
 You can store your own SSL certificates in the folder `/data/conf/nginx/certificates`. The files should be named `cert.pem` and `key.pem`.
