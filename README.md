@@ -210,6 +210,16 @@ nginx takes the client IP address from the `X-Real-Ip` header (set e.g. by Traef
 Note: every client within these private networks can set this header and thereby choose its IP address as seen by nginx.
 Requests from public addresses are not affected.
 
+## X-Served-By header
+
+Every response carries the header `X-Served-By` telling whether PHP was involved:
+
+| Value   | Meaning                                                                                              |
+|---------|------------------------------------------------------------------------------------------------------|
+| `php`   | PHP-FPM was called                                                                                   |
+| `nginx` | nginx alone: static file, page cache file (e.g. Blitz), fastcgi cache `HIT` (see `X-Cache`), redirect, error (403/404/405), ... |
+
+
 ## SSL support
 
 You can store your own SSL certificates in the folder `/data/conf/nginx/certificates`. The files should be named `cert.pem` and `key.pem`.

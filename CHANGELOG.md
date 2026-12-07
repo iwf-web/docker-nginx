@@ -1,5 +1,8 @@
 # Changelog
 
+`1.31-4` (2026-12-07)
+- new response header `X-Served-By` (`php` or `nginx`) shows whether PHP-FPM was called, e.g. for monitoring
+
 `1.31-3` (2026-11-27)
 - honor X-Real-Ip header from Traefik to correctly see real client IP addresses e.g. for rate limiting
 - only POST and PUT requests count towards the vscan-scan rate limit, as only those are virus-scanned
